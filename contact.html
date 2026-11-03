@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Ruben Furniture</title>
+  <meta name="description" content="Contact Ruben Furniture by message or WhatsApp to ask about furniture, prices and delivery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="inner-page inner-page--contact">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html" aria-label="Ruben Furniture home">
+        <span class="logo-mark" aria-hidden="true">R</span>
+        <span class="logo-text">Ruben<small>Furniture</small></span>
+      </a>
+      <nav class="nav" id="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--sm header-cta" data-config="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero"><div class="wrap"><h1>Contact us</h1><p>Ask about a product, a price or delivery. We are happy to help.</p></div></section>
+    <section class="section">
+      <div class="wrap contact-grid">
+        <div>
+          <h2>Send a message</h2>
+          <form id="contact-form" novalidate>
+            <div class="form-field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name"><p class="field-error" id="name-error"></p></div>
+            <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email"><p class="field-error" id="email-error"></p></div>
+            <div class="form-field"><label for="subject">Subject</label><input id="subject" name="subject" type="text"><p class="field-error" id="subject-error"></p></div>
+            <div class="form-field"><label for="message">Message</label><textarea id="message" name="message"></textarea><p class="field-error" id="message-error"></p></div>
+            <button class="btn" type="submit">Check my message</button>
+          </form>
+          <div id="form-result" class="form-result" role="status" tabindex="-1" hidden></div>
+        </div>
+        <aside class="info-card" aria-label="Business details">
+          <h2>Business details</h2>
+          <dl>
+            <dt>Phone</dt><dd data-config="phoneDisplay">+256 700 000 000</dd>
+            <dt>Email</dt><dd><a data-config="emailLink" href="#">info@example.com</a></dd>
+            <dt>Location</dt><dd data-config="location">Location to be confirmed, Uganda</dd>
+            <dt>Business hours</dt><dd data-config="hours">Business hours to be confirmed</dd>
+          </dl>
+          <a class="btn btn--whatsapp" data-config="whatsapp" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <h3>Ruben Furniture</h3>
+          <p>Modern Living. Timeless Comfort.</p>
+        </div>
+        <div>
+          <h3>Pages</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="faq.html">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <ul>
+            <li data-config="phoneDisplay">+256 700 000 000</li>
+            <li><a data-config="emailLink" href="#">info@example.com</a></li>
+            <li data-config="location">Location to be confirmed, Uganda</li>
+            <li><a data-config="whatsapp" href="#">Chat on WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-bottom">&copy; <span id="year">2026</span> Ruben Furniture. Contact details are placeholders until confirmed.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
