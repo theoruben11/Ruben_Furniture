@@ -330,10 +330,10 @@ body.lb-open{overflow:hidden}
   from{opacity:0;transform:translateY(14px)}
   to{opacity:1;transform:translateY(0)}
 }
-.inner-page--about{--page-hero-image:url("https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=2000&q=80");--page-hero-position:center 56%}
-.inner-page--contact{--page-hero-image:url("https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=2000&q=80");--page-hero-position:center 52%}
-.inner-page--faq{--page-hero-image:url("https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=2000&q=80");--page-hero-position:center 54%}
-.inner-page--gallery{--page-hero-image:url("https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=2000&q=80");--page-hero-position:center 58%}
+.inner-page--about{--page-hero-image:url("images/living2.jpg");--page-hero-position:center 56%}
+.inner-page--contact{--page-hero-image:url("images/office-set.jpg");--page-hero-position:center 52%}
+.inner-page--faq{--page-hero-image:url("images/dine1.jpg");--page-hero-position:center 54%}
+.inner-page--gallery{--page-hero-image:url("images/sofa-category.jpg");--page-hero-position:center 58%}
 @media (min-width:901px){
   .inner-page .site-header .logo,
   .inner-page .site-header .nav-list{background:transparent;box-shadow:none}

@@ -182,7 +182,7 @@ function setupScrollReveal() {
   }
 }
 
-/* 7. If an online image cannot load, show a drawn placeholder with the product name */
+/* 7. If a local image cannot load, show a drawn placeholder with the product name */
 function placeholderImage(label) {
   const safe = label.replace(/[&<>"']/g, "");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><rect width="800" height="600" fill="#C3A580"/><g fill="none" stroke="#4A3425" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><path d="M250 380v-90a50 50 0 0 1 50-50h200a50 50 0 0 1 50 50v90"/><rect x="215" y="360" width="370" height="70" rx="22"/><path d="M250 430v35M550 430v35"/></g><text x="400" y="535" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#4A3425">${safe}</text></svg>`;
@@ -208,7 +208,6 @@ function setupImageFallback() {
 /* 8. GALLERY - products are listed here: edit names, prices, photos and options in this one place.
       Prices and options are SAMPLES until the real ones are supplied.
       imgs = list of local photos (the first one is the card photo). Store product photos in images/. */
-const U = (id, w = 700) => (id.includes("/") || id.includes(".") ? id : `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`);
 const I = {
   sofa1: "images/sofa1.jpg", sofa2: "images/sofa2.jpg", living1: "images/living1.jpg", living2: "images/living2.jpg",
   bed1: "images/bed1.jpg", bed2: "images/bed2.jpg", bed3: "images/bed3.jpg",
@@ -283,7 +282,7 @@ function setupGallery() {
       <article class="product-card">
         <div class="product-media" data-label="${p.name}">
           <button type="button" class="product-open" data-index="${i}" aria-label="View ${p.name} larger">
-            <img src="${U(p.imgs[0])}" alt="${p.name}, ${p.category}" loading="lazy">
+            <img src="${p.imgs[0]}" alt="${p.name}, ${p.category}" loading="lazy">
             <span class="zoom-badge" aria-hidden="true">View</span>
           </button>
         </div>
@@ -358,13 +357,13 @@ function createLightbox(getList) {
     const msg = `Hello Ruben Furniture, I am interested in: ${p.name} (${formatUGX(p.price)}). Is it available?`;
     $("lb-wa").href = `https://wa.me/${RUBEN_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
     $("lb-thumbs").innerHTML = p.imgs.length > 1
-      ? p.imgs.map((id, k) => `<button type="button" data-photo="${k}" aria-label="Show photo ${k + 1}" aria-pressed="${k === photo}"><img src="${U(id, 200)}" alt=""></button>`).join("")
+      ? p.imgs.map((path, k) => `<button type="button" data-photo="${k}" aria-label="Show photo ${k + 1}" aria-pressed="${k === photo}"><img src="${path}" alt=""></button>`).join("")
       : "";
     media.dataset.label = p.name;
     media.classList.remove("img-failed");
     img.style.visibility = "visible";
     img.onerror = () => { img.style.visibility = "hidden"; media.classList.add("img-failed"); };
-    img.src = U(p.imgs[photo], 1400);
+    img.src = p.imgs[photo];
     img.alt = `${p.name}, photo ${photo + 1}`;
     const many = list.length > 1;
     box.querySelector(".lb-prev").hidden = !many;
